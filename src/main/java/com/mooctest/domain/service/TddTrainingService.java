@@ -42,7 +42,7 @@ public class TddTrainingService {
                 }
             }
             """,
-            "FizzBuzzTest"
+            "FizzBuzzTest", "FizzBuzz"
         );
 
         UserStory story2 = new UserStory(
@@ -59,7 +59,7 @@ public class TddTrainingService {
                 }
             }
             """,
-            "FizzBuzzTest"
+            "FizzBuzzTest", "FizzBuzz"
         );
 
         return new Challenge("FizzBuzz TDD Kata", List.of(story1, story2));
@@ -105,8 +105,9 @@ public class TddTrainingService {
         ExecutionResult result = executeCode(session, testCode);
 
         try {
+            TddState stateBefore = session.getCurrentState();
             TddSession.StateTransition transition = session.submitTest(result);
-            CoachFeedback feedback = coach.analyzeTestSubmission(session.getCurrentState(), result);
+            CoachFeedback feedback = coach.analyzeTestSubmission(stateBefore, result);
             return new SubmissionResponse(true, session.getCurrentState(), feedback, transition);
         } catch (InvalidStateTransitionException e) {
             CoachFeedback feedback = coach.analyzeStateViolation(e);
@@ -119,8 +120,9 @@ public class TddTrainingService {
         ExecutionResult result = executeCode(session, productionCode);
 
         try {
+            TddState stateBefore = session.getCurrentState();
             TddSession.StateTransition transition = session.submitCode(result);
-            CoachFeedback feedback = coach.analyzeTestSubmission(session.getCurrentState(), result);
+            CoachFeedback feedback = coach.analyzeTestSubmission(stateBefore, result);
             return new SubmissionResponse(true, session.getCurrentState(), feedback, transition);
         } catch (InvalidStateTransitionException e) {
             CoachFeedback feedback = coach.analyzeStateViolation(e);
@@ -133,8 +135,9 @@ public class TddTrainingService {
         ExecutionResult result = executeCode(session, refactoredCode);
 
         try {
+            TddState stateBefore = session.getCurrentState();
             TddSession.StateTransition transition = session.submitRefactor(result);
-            CoachFeedback feedback = coach.analyzeTestSubmission(session.getCurrentState(), result);
+            CoachFeedback feedback = coach.analyzeTestSubmission(stateBefore, result);
             return new SubmissionResponse(true, session.getCurrentState(), feedback, transition);
         } catch (InvalidStateTransitionException e) {
             CoachFeedback feedback = coach.analyzeStateViolation(e);
@@ -145,7 +148,7 @@ public class TddTrainingService {
     private ExecutionResult executeCode(TddSession session, String userCode) {
         UserStory story = session.getCurrentStory();
         Map<String, String> sources = new LinkedHashMap<>();
-        sources.put("Solution", userCode);
+        sources.put(story.getProductionClassName(), userCode);
         sources.put(story.getTestClassName(), story.getTestCodeTemplate());
 
         return judge.compileAndRun(sources, Set.of(story.getTestClassName()));

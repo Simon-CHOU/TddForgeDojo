@@ -22,14 +22,14 @@ class TddSessionTest {
         UserStory story1 = new UserStory("Calculator Addition",
             "Implement a calculator that adds two numbers",
             "assertThat(calc.add(2, 3)).isEqualTo(5);",
-            "CalculatorTest");
+            "CalculatorTest", "Calculator");
 
         singleStoryChallenge = new Challenge("Basic Calculator", List.of(story1));
 
         UserStory story2 = new UserStory("Calculator Subtraction",
             "Add subtraction support",
             "assertThat(calc.subtract(5, 3)).isEqualTo(2);",
-            "CalculatorTest");
+            "CalculatorTest", "Calculator");
 
         multiStoryChallenge = new Challenge("Advanced Calculator", List.of(story1, story2));
     }
