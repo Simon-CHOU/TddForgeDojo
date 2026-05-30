@@ -12,6 +12,9 @@ target/
 node_modules/
 frontend/dist/
 
+# Vite
+*.tsbuildinfo
+
 # IDE
 .idea/
 *.iml
@@ -25,4 +28,12 @@ Thumbs.db
 
 # Environment
 .env
-.env.local
+.env.*
+!.env.example
+
+# Git
+*.orig
+
+# Claude Code (local state only)
+.claude/*.local.*
+.claude/worktrees/
