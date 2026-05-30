@@ -24,7 +24,8 @@ public class TddTrainingService {
     }
 
     private void initializeDefaultChallenges() {
-        challenges.put("fizzbuzz", createFizzBuzzChallenge());
+        Challenge fizzbuzz = createFizzBuzzChallenge();
+        challenges.put(fizzbuzz.getId(), fizzbuzz);
     }
 
     private Challenge createFizzBuzzChallenge() {
@@ -159,6 +160,8 @@ public class TddTrainingService {
         TddState currentState,
         String currentStoryTitle,
         String currentStoryDescription,
+        String testCodeTemplate,
+        String productionClassName,
         int storyIndex,
         int totalStories,
         List<TddSession.StateTransition> transitionLog,
@@ -168,11 +171,14 @@ public class TddTrainingService {
     public SessionStatus getSessionStatus(String sessionId) {
         TddSession session = getSession(sessionId);
         Challenge challenge = session.getChallenge();
+        UserStory story = session.getCurrentStory();
         return new SessionStatus(
             session.getId(),
             session.getCurrentState(),
-            session.getCurrentStory().getTitle(),
-            session.getCurrentStory().getDescription(),
+            story.getTitle(),
+            story.getDescription(),
+            story.getTestCodeTemplate(),
+            story.getProductionClassName(),
             challenge.getCurrentStoryIndex(),
             challenge.getStories().size(),
             session.getTransitionLog(),

@@ -13,6 +13,8 @@ export interface SessionStatus {
   currentState: TddState;
   currentStoryTitle: string;
   currentStoryDescription: string;
+  testCodeTemplate: string;
+  productionClassName: string;
   storyIndex: number;
   totalStories: number;
   transitionLog: StateTransition[];

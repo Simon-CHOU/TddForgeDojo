@@ -59,25 +59,30 @@ export function SessionView({
 
   if (!status) return <div style={{ padding: '40px', color: '#6b7280' }}>Loading...</div>;
 
-  const phaseLabels: Record<string, { label: string; placeholder: string }> = {
+  const phaseLabels: Record<string, { label: string; placeholder: string; getInitialCode: () => string }> = {
     RED: {
       label: 'Write a failing test (RED phase)',
       placeholder:
         'Write a JUnit 5 test for the current story.\nThe test should FAIL because the feature is not implemented yet.',
+      getInitialCode: () => status!.testCodeTemplate,
     },
     GREEN: {
       label: 'Write production code (GREEN phase)',
       placeholder:
         'Write the minimum production code to make the test pass.\nNo more, no less.',
+      getInitialCode: () =>
+        `public class ${status!.productionClassName} {\n    // TODO: implement to make the test pass\n}`,
     },
     REFACTOR: {
       label: 'Refactor your code (REFACTOR phase)',
       placeholder:
         'Improve your code structure.\nKeep the tests GREEN — do not change behavior.',
+      getInitialCode: () => '',
     },
     COMPLETED: {
       label: 'Challenge completed!',
       placeholder: '',
+      getInitialCode: () => '',
     },
   };
 
@@ -146,8 +151,10 @@ export function SessionView({
 
       {status.currentState !== 'COMPLETED' && (
         <CodeEditor
+          key={`${status.currentState}-${status.storyIndex}`}
           label={phase.label}
           placeholder={phase.placeholder}
+          initialCode={phase.getInitialCode()}
           onSubmit={handleSubmit}
           loading={loading}
         />

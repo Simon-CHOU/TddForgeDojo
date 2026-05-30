@@ -11,6 +11,8 @@ public class SessionStatusDto {
     private TddState currentState;
     private String currentStoryTitle;
     private String currentStoryDescription;
+    private String testCodeTemplate;
+    private String productionClassName;
     private int storyIndex;
     private int totalStories;
     private List<TddSession.StateTransition> transitionLog;
@@ -23,6 +25,8 @@ public class SessionStatusDto {
         this.currentState = status.currentState();
         this.currentStoryTitle = status.currentStoryTitle();
         this.currentStoryDescription = status.currentStoryDescription();
+        this.testCodeTemplate = status.testCodeTemplate();
+        this.productionClassName = status.productionClassName();
         this.storyIndex = status.storyIndex();
         this.totalStories = status.totalStories();
         this.transitionLog = status.transitionLog();
@@ -37,6 +41,10 @@ public class SessionStatusDto {
     public void setCurrentStoryTitle(String currentStoryTitle) { this.currentStoryTitle = currentStoryTitle; }
     public String getCurrentStoryDescription() { return currentStoryDescription; }
     public void setCurrentStoryDescription(String currentStoryDescription) { this.currentStoryDescription = currentStoryDescription; }
+    public String getTestCodeTemplate() { return testCodeTemplate; }
+    public void setTestCodeTemplate(String testCodeTemplate) { this.testCodeTemplate = testCodeTemplate; }
+    public String getProductionClassName() { return productionClassName; }
+    public void setProductionClassName(String productionClassName) { this.productionClassName = productionClassName; }
     public int getStoryIndex() { return storyIndex; }
     public void setStoryIndex(int storyIndex) { this.storyIndex = storyIndex; }
     public int getTotalStories() { return totalStories; }

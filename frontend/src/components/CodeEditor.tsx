@@ -3,12 +3,13 @@ import { useState } from 'react';
 interface Props {
   label: string;
   placeholder: string;
+  initialCode?: string;
   onSubmit: (code: string) => void;
   loading: boolean;
 }
 
-export function CodeEditor({ label, placeholder, onSubmit, loading }: Props) {
-  const [code, setCode] = useState('');
+export function CodeEditor({ label, placeholder, initialCode = '', onSubmit, loading }: Props) {
+  const [code, setCode] = useState(initialCode);
 
   const handleSubmit = () => {
     if (code.trim() && !loading) {
